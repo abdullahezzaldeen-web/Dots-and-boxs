@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2459c9">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dots &amp; Boxes">
 <title>Dots &amp; Boxes</title>
 <meta name="claude:search" content="A Dots and Boxes pencil-and-paper game for phone or desktop. Take turns drawing lines between dots; close a box to claim it and move again. Play the computer from easy to expert, take on a daily challenge and keep a streak, or pass the phone to a friend. Paper, chalkboard and neon themes, English and Arabic, undo and hints.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -235,7 +242,7 @@ details ol{margin:8px 0 2px;padding-inline-start:20px;line-height:1.6;color:var(
 <div class="wrap">
   <header>
     <h1><span class="b" id="t1">Dots</span><span id="t2">&amp;</span><span class="b" id="t3">Boxes</span></h1>
-    <button class="icon-btn" id="langBtn" type="button" lang="ar">عربي</button>
+    <div style="display:flex;gap:8px"><button class="icon-btn" id="installBtn" type="button" hidden style="background:var(--p1);color:#fff;border-color:var(--p1)">⬇ Install app</button><button class="icon-btn" id="langBtn" type="button" lang="ar">عربي</button></div>
   </header>
 
   <div class="scores">
@@ -974,6 +981,15 @@ details ol{margin:8px 0 2px;padding-inline-start:20px;line-height:1.6;color:var(
   applySkin();
   applyLang();
   newGame(false);
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){ addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+  let deferred=null; const btn=document.getElementById('installBtn');
+  addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferred=e; btn.hidden=false; });
+  btn.addEventListener('click', async ()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null; btn.hidden=true; });
+  addEventListener('appinstalled', ()=>{ btn.hidden=true; });
 })();
 </script>
 </body>
